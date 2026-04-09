@@ -24,6 +24,7 @@ public sealed class LoopbackAudioCapture : IDisposable
     private int _monoWriteIndex;
     private int _monoCount;
     private float _spectrumReference = 0.08f;
+    private readonly float[] _rawBands;
 
     private readonly float[] _fftInput = new float[FftSize];
     private readonly Complex[] _fftBuffer = new Complex[FftSize];
@@ -37,6 +38,7 @@ public sealed class LoopbackAudioCapture : IDisposable
     public LoopbackAudioCapture(int bandCount)
     {
         _bandCount = bandCount;
+        _rawBands = new float[_bandCount];
         _spectrumBands = new float[_bandCount];
 
         BuildWindow();
@@ -286,7 +288,7 @@ public sealed class LoopbackAudioCapture : IDisposable
         float maxFrequency = MathF.Min(18000f, nyquist);
 
         float totalEnergy = 0f;
-        float[] rawBands = new float[_bandCount];
+        Array.Clear(_rawBands, 0, _rawBands.Length);        
 
         for (int band = 0; band < _bandCount; band++)
         {
@@ -318,7 +320,7 @@ public sealed class LoopbackAudioCapture : IDisposable
             float tilt = 0.95f + (bandPosition * 0.35f);
             rms *= tilt;
 
-            rawBands[band] = rms;
+            _rawBands[band] = rms;
             totalEnergy += rms;
         }
 
@@ -330,7 +332,7 @@ public sealed class LoopbackAudioCapture : IDisposable
 
         for (int band = 0; band < _bandCount; band++)
         {
-            float normalized = rawBands[band] / _spectrumReference;
+            float normalized = _rawBands[band] / _spectrumReference;
 
             // Gentle curve
             normalized = MathF.Sqrt(Math.Clamp(normalized, 0f, 1.2f));
