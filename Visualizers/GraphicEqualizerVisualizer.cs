@@ -1,5 +1,6 @@
-namespace AudioVisualizer;
+using AudioVisualizer.Audio;
 
+namespace AudioVisualizer.Visualizers;
 public sealed class GraphicEqualizerVisualizer : IVisualizer
 {
     public string Name => "GraphicEqualizer";

@@ -1,6 +1,8 @@
 using System.Drawing.Drawing2D;
+using AudioVisualizer.Audio;
+using AudioVisualizer.Visualizers;
 
-namespace AudioVisualizer;
+namespace AudioVisualizer.UI;
 
 public sealed class MainForm : Form
 {
@@ -28,11 +30,7 @@ public sealed class MainForm : Form
 
         _audioEngine = new AudioEngine();
 
-        _visualizers = new Dictionary<VisualizerType, IVisualizer>
-        {
-            { VisualizerType.AudioMeter, new AudioMeterVisualizer() },
-            { VisualizerType.GraphicEqualizer, new GraphicEqualizerVisualizer() }
-        };
+        _visualizers = VisualizerRegistry.Create();
 
         _timer = new System.Windows.Forms.Timer
         {

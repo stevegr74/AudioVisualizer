@@ -1,3 +1,5 @@
+using AudioVisualizer.UI;
+
 namespace AudioVisualizer;
 
 internal static class Program

@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace AudioVisualizer;
+namespace AudioVisualizer.Audio;
 
 internal static class FftUtility
 {

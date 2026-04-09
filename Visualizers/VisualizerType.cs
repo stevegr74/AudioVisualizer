@@ -1,4 +1,4 @@
-namespace AudioVisualizer;
+namespace AudioVisualizer.Visualizers;
 
 public enum VisualizerType
 {

@@ -1,4 +1,6 @@
-namespace AudioVisualizer;
+using AudioVisualizer.Audio;
+
+namespace AudioVisualizer.Visualizers;
 
 public interface IVisualizer : IDisposable
 {

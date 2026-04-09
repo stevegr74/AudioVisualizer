@@ -2,7 +2,7 @@ using System.Buffers;
 using System.Numerics;
 using System.Runtime.InteropServices;
 
-namespace AudioVisualizer;
+namespace AudioVisualizer.Audio;
 
 public sealed class LoopbackAudioCapture : IDisposable
 {

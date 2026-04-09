@@ -1,4 +1,4 @@
-namespace AudioVisualizer;
+namespace AudioVisualizer.Audio;
 
 public sealed class AudioEngine : IDisposable
 {

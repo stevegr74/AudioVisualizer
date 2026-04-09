@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace AudioVisualizer;
+namespace AudioVisualizer.Audio;
 
 public sealed class AudioMeter : IDisposable
 {
